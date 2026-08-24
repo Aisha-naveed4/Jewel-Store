@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Register - Jewel Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; background-image: url("bg img.jpg"); background-position: center;
+            background-repeat: no-repeat; background-size: cover; background-attachment: fixed;
+            min-height: 100vh; font-family: Arial, Helvetica, sans-serif;
+        }
+        header { background-color: rgba(255, 255, 255, 0.9); padding: 10px 20px; }
+        nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        ul.nav-links { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
+        ul.nav-links a { text-decoration: none; color: black; font-size: 14px; font-weight: bold; }
+        ul.nav-links a:hover { color: rgb(232, 186, 146); }
+        .search-box { display: flex; align-items: center; }
+        .search-box input { padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px 0 0 4px; outline: none; }
+        .search-box button { padding: 6px 12px; border: 1px solid #ccc; border-left: none; background-color: #333; color: white; border-radius: 0 4px 4px 0; cursor: pointer; }
+        .container { width: 90%; max-width: 900px; margin: 40px auto; display: flex; gap: 30px; flex-wrap: wrap; }
+        .auth-box { flex: 1; min-width: 280px; background: rgba(255, 255, 255, 0.9); padding: 30px; border-radius: 8px; }
+        h2 { font-family: Garamond, serif; font-size: 30px; margin-bottom: 20px; text-align: center; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-family: 'Times New Roman', Times, serif; font-size: 18px; margin-bottom: 5px; }
+        input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        .submit-btn { width: 100%; padding: 10px; background: #222; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+        .submit-btn:hover { background: rgb(232, 186, 146); color: black; }
+        footer { width: 100%; background-color: rgba(255, 255, 255, 0.9); margin-top: 40px; padding-top: 30px; }
+        .foot { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; padding-bottom: 20px; }
+        .ic { display: flex; justify-content: center; gap: 25px; padding-bottom: 20px; }
+        .ic a { text-decoration: none; color: black; font-size: 20px; }
+        footer hr { margin: 0; border: 0; border-top: 1px solid #ccc; }
+        .copyright { text-align: center; font-family: Garamond, serif; padding: 15px; margin: 0; color: #555; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="shop.html">SHOP</a></li>
+                <li><a href="cart.html">CART</a></li>
+                <li><a href="checkout.html">CHECKOUT</a></li>
+                <li><a href="login.html">LOGIN / REGISTER</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+            <div class="search-box">
+                <input type="text" placeholder="Search jewelry...">
+                <button type="button"><i class="fa fa-search"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- LOGIN BOX -->
+        <div class="auth-box">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+        </div>
+
+        <!-- REGISTER BOX -->
+        <div class="auth-box">
+            <h2>Register</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Full Name:</label>
+                    <input type="text" name="regName" id="regName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email:</label>
+                    <input type="email" name="regEmail" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password:</label>
+                    <input type="password" name="regPassword" id="regPassword" required>
+                </div>
+                <button type="submit" class="submit-btn">Register</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="foot">
+            <p>FAQ</p><p>Virtual Shopping</p><p>Create Jewellery</p><p>Rings</p><p>Stores</p>
+        </div>
+        <div class="ic">
+            <a href="#" class="fa fa-facebook"></a>
+            <a href="#" class="fa fa-instagram"></a>
+            <a href="#" class="fa fa-twitter"></a>
+        </div>
+        <hr>
+        <p class="copyright">&copy; 2026 Jewel Store. All rights reserved.</p>
+    </footer>
+</body>
+</html>

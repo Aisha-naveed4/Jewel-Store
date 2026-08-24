@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Jewel Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-image: url("bg img.jpg");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* ---------------- NAVIGATION & SEARCH ---------------- */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        ul.nav-links {
+            display: flex;
+            gap: 20px;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        ul.nav-links a {
+            text-decoration: none;
+            color: black;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        ul.nav-links a:hover {
+            color: rgb(232, 186, 146);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input {
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            border-left: none;
+            background-color: #333;
+            color: white;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        /* ---------------- MAIN CONTAINER ---------------- */
+        .contact-container {
+            width: 90%;
+            max-width: 1080px;
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .contact-header {
+            background-color: rgba(255, 255, 255, 0.88);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .contact-header h1 {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 48px;
+            margin: 0 0 10px 0;
+        }
+
+        .contact-header h3 {
+            font-family: Garamond, serif;
+            font-weight: normal;
+            margin: 0;
+            color: #444;
+        }
+
+        /* ---------------- FORM & INFO SECTION ---------------- */
+        .contact-content {
+            background-color: rgba(255, 255, 255, 0.88);
+            padding: 30px;
+            border-radius: 8px;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .contact-info h3 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 18px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            font-family: Garamond, serif;
+            font-size: 20px;
+            line-height: 1.8;
+            margin: 5px 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+            border: 1px solid #333;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        .social-links a:hover {
+            background-color: rgb(232, 186, 146);
+        }
+
+        .contact-form {
+            flex: 1.2;
+            min-width: 280px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .submit-btn {
+            background-color: #fff;
+            border: 1px solid #000;
+            padding: 10px 25px;
+            font-family: Garamond, serif;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #000;
+            color: #fff;
+        }
+
+        /* ---------------- USEFUL LINKS ---------------- */
+        .links-section {
+            background-color: rgba(255, 255, 255, 0.88);
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .links-section h2 {
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        .card-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .link-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 20px;
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .link-card h4 {
+            font-family: Garamond, serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .link-card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .card-btn {
+            background-color: #fff;
+            border: 1px solid #000;
+            padding: 8px 16px;
+            font-family: Garamond, serif;
+            text-decoration: none;
+            color: #000;
+            display: inline-block;
+        }
+
+        .card-btn:hover {
+            background-color: #000;
+            color: #fff;
+        }
+
+        /* ---------------- FOOTER ---------------- */
+        footer {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            margin-top: 40px;
+            padding-top: 30px;
+        }
+
+        .foot {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding-bottom: 20px;
+        }
+
+        .foot p {
+            margin: 0;
+            color: #555;
+        }
+
+        .ic {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding-bottom: 20px;
+        }
+
+        .ic a {
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+        }
+
+        .ic a:hover {
+            color: rgb(232, 186, 146);
+        }
+
+        footer hr {
+            margin: 0;
+            border: 0;
+            border-top: 1px solid #ccc;
+        }
+
+        footer .copyright {
+            text-align: center;
+            font-family: Garamond, serif;
+            padding: 15px;
+            margin: 0;
+            color: #555;
+        }
+
+        /* ---------------- RESPONSIVE DESIGN ---------------- */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION & SEARCH ================= -->
+    <header>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="shop.html">SHOP</a></li>
+                <li><a href="cart.html">CART</a></li>
+                <li><a href="checkout.html">CHECKOUT</a></li>
+                <li><a href="login.html">LOGIN / REGISTER</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+            <div class="search-box">
+                <input type="text" placeholder="Search jewelry...">
+                <button type="button"><i class="fa fa-search"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="contact-container">
+
+        <!-- HEADER BLOCK -->
+        <div class="contact-header">
+            <h1>Contact Us</h1>
+            <h3>Have a question? Feel free to ask. We'll get back to you shortly.</h3>
+        </div>
+
+        <!-- FORM & DETAILS BLOCK -->
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>CONTACT DETAILS</h3>
+                <p><b>P:</b> +92 021786358</p>
+                <p><b>E:</b> Jewel.Store@info.com</p>
+                <p><b>A:</b> 123 Fifth Avenue, DHA, Karachi</p>
+
+                <h3 style="margin-top: 30px;">FOLLOW US</h3>
+                <div class="social-links">
+                    <a href="#" class="fa fa-facebook"></a>
+                    <a href="#" class="fa fa-instagram"></a>
+                    <a href="#" class="fa fa-twitter"></a>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form action="#" method="post">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fname">First Name:</label>
+                            <input type="text" id="fname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lname">Last Name:</label>
+                            <input type="text" id="lname" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">SUBMIT</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- USEFUL LINKS -->
+        <div class="links-section">
+            <h2>Useful Links</h2>
+            <div class="card-grid">
+                <div class="link-card">
+                    <h4>PARTNERSHIP</h4>
+                    <p>Interested in partnering with us?</p>
+                    <a href="#" class="card-btn">Apply Here</a>
+                </div>
+                <div class="link-card">
+                    <h4>FAQ</h4>
+                    <p>Most questions can be answered here.</p>
+                    <a href="#" class="card-btn">Go To FAQ</a>
+                </div>
+                <div class="link-card">
+                    <h4>STORE LOCATION</h4>
+                    <p>Find your nearest Jewellery Store.</p>
+                    <a href="#" class="card-btn">Find Store</a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="foot">
+            <p>FAQ</p>
+            <p>Virtual Shopping</p>
+            <p>Create Jewellery</p>
+            <p>Rings</p>
+            <p>Stores</p>
+        </div>
+        <div class="ic">
+            <a href="#" class="fa fa-facebook"></a>
+            <a href="#" class="fa fa-instagram"></a>
+            <a href="#" class="fa fa-twitter"></a>
+        </div>
+        <hr>
+        <p class="copyright">&copy; 2026 Jewel Store. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

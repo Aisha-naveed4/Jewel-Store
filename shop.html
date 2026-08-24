@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Jewel Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-image: url("bg img.jpg");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* ---------------- NAVIGATION & SEARCH ---------------- */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        ul.nav-links {
+            display: flex;
+            gap: 20px;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        ul.nav-links a {
+            text-decoration: none;
+            color: black;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        ul.nav-links a:hover {
+            color: rgb(232, 186, 146);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input {
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            border-left: none;
+            background-color: #333;
+            color: white;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        /* ---------------- SHOP CONTENT CONTAINER ---------------- */
+        .shop-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .shop-title {
+            text-align: center;
+            font-family: Garamond, serif;
+            font-size: 42px;
+            margin-bottom: 30px;
+        }
+
+        .category-title {
+            font-family: Garamond, serif;
+            font-size: 28px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 5px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        /* ---------------- PRODUCT GRID & CARDS ---------------- */
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .product-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 30%;
+            min-width: 260px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .product-card h3 {
+            font-family: 'Times New Roman', Times, serif;
+            margin: 15px 0 5px 0;
+            font-size: 22px;
+        }
+
+        .product-card .price {
+            font-weight: bold;
+            color: #b8860b;
+            font-size: 16px;
+            margin: 5px 0;
+        }
+
+        .product-card .desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .product-card .add-btn {
+            background-color: #222;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .product-card .add-btn:hover {
+            background-color: rgb(232, 186, 146);
+            color: black;
+        }
+
+        /* ---------------- FOOTER ---------------- */
+        footer {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            margin-top: 40px;
+            padding-top: 30px;
+        }
+
+        .foot {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding-bottom: 20px;
+        }
+
+        .foot p {
+            margin: 0;
+            color: #555;
+        }
+
+        .ic {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding-bottom: 20px;
+        }
+
+        .ic a {
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+        }
+
+        .ic a:hover {
+            color: rgb(232, 186, 146);
+        }
+
+        footer hr {
+            margin: 0;
+            border: 0;
+            border-top: 1px solid #ccc;
+        }
+
+        footer .copyright {
+            text-align: center;
+            font-family: Garamond, serif;
+            padding: 15px;
+            margin: 0;
+            color: #555;
+        }
+
+        /* ---------------- RESPONSIVE DESIGN ---------------- */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .product-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION & SEARCH ================= -->
+    <header>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="shop.html">SHOP</a></li>
+                <li><a href="cart.html">CART</a></li>
+                <li><a href="checkout.html">CHECKOUT</a></li>
+                <li><a href="login.html">LOGIN / REGISTER</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+            <div class="search-box">
+                <input type="text" placeholder="Search jewelry...">
+                <button type="button"><i class="fa fa-search"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= SHOP SECTION ================= -->
+    <main class="shop-container">
+        <h1 class="shop-title">Shop By Your Choice</h1>
+
+        <!-- PENDANTS SECTION -->
+        <h2 class="category-title">Pendants</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="pendant 1.jpg" alt="Grace Pendant">
+                <h3>GRACE</h3>
+                <p class="price">PKR 4,500/-</p>
+                <p class="desc">Elegant handcrafted sterling silver pendant with delicate gemstone settings.</p>
+                <a href="cart.html" class="add-btn">Add to Cart</a>
+            </div>
+            <div class="product-card">
+                <img src="pendant 2.jpg" alt="Classic Pendant">
+                <h3>CLASSIC</h3>
+                <p class="price">PKR 5,000/-</p>
+                <p class="desc">Timeless gold-plated design crafted for everyday luxury and style.</p>
+                <a href="cart.html" class="add-btn">Add to Cart</a>
+            </div>
+            <div class="product-card">
+                <img src="pendat 3.jpg" alt="Beauty Pendant">
+                <h3>BEAUTY</h3>
+                <p class="price">PKR 4,500/-</p>
+                <p class="desc">Charming rose-gold finish featuring intricate floral artistic details.</p>
+                <a href="cart.html" class="add-btn">Add to Cart</a>
+            </div>
+        </div>
+
+        <!-- RINGS SECTION -->
+        <h2 class="category-title">Rings</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="ring 1.jpg" alt="Elite Ring">
+                <h3>ELITE</h3>
+                <p class="price">PKR 4,500/-</p>
+                <p class="desc">Polished platinum band crafted for exceptional modern elegance.</p>
+                <a href="cart.html" class="add-btn">Add to Cart</a>
+            </div>
+            <div class="product-card">
+                <img src="ring 2.jpg" alt="Lavish Ring">
+                <h3>LAVISH</h3>
+                <p class="price">PKR 5,000/-</p>
+                <p class="desc">Luxury solitaire ring featuring detailed gemstone side accenting.</p>
+                <a href="cart.html" class="add-btn">Add to Cart</a>
+            </div>
+            <div class="product-card">
+                <img src="ring 3.jpg" alt="Eternal Ring">
+                <h3>ETERNAL</h3>
+                <p class="price">PKR 4,500/-</p>
+                <p class="desc">Classic eternity band embellished with fine zircon setting points.</p>
+                <a href="cart.html" class="add-btn">Add to Cart</a>
+            </div>
+        </div>
+
+        <!-- DIAMONDS SECTION -->
+        <h2 class="category-title">Diamonds</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="diam 1.jpg" alt="Prisma Diamond">
+                <h3>PRISMA</h3>
+                <p class="price">PKR 100,000/-</p>
+                <p class="desc">Brilliant cut natural diamond with high clarity rating and brilliance.</p>
+                <a href="cart.html" class="add-btn">Add to Cart</a>
+            </div>
+            <div class="product-card">
+                <img src="diam 2.jpg" alt="Shine Diamond">
+                <h3>SHINE</h3>
+                <p class="price">PKR 150,000/-</p>
+                <p class="desc">Premium certified solitaire diamond cut for maximum light refraction.</p>
+                <a href="cart.html" class="add-btn">Add to Cart</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="foot">
+            <p>FAQ</p>
+            <p>Virtual Shopping</p>
+            <p>Create Jewellery</p>
+            <p>Rings</p>
+            <p>Stores</p>
+        </div>
+        <div class="ic">
+            <a href="#" class="fa fa-facebook"></a>
+            <a href="#" class="fa fa-instagram"></a>
+            <a href="#" class="fa fa-twitter"></a>
+        </div>
+        <hr>
+        <p class="copyright">&copy; 2026 Jewel Store. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

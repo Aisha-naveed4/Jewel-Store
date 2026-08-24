@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Jewel Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-image: url("bg img.jpg");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* ---------------- NAVIGATION & SEARCH ---------------- */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        ul.nav-links {
+            display: flex;
+            gap: 20px;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        ul.nav-links a {
+            text-decoration: none;
+            color: black;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        ul.nav-links a:hover {
+            color: rgb(232, 186, 146);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input {
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            border-left: none;
+            background-color: #333;
+            color: white;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        /* ---------------- ABOUT CONTENT CONTAINER ---------------- */
+        .about-wrapper {
+            width: 90%;
+            max-width: 1080px;
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .about-card {
+            background-color: rgba(255, 255, 255, 0.88);
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .about-card img.logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .about-card h1 {
+            font-family: Garamond, serif;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .about-card h4 {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        /* ---------------- FEATURE SECTIONS ---------------- */
+        .feature-row {
+            background-color: rgba(255, 255, 255, 0.88);
+            padding: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-text h2 {
+            font-family: Garamond, serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .feature-text p {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 17px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .feature-img {
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .feature-img img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        /* ---------------- FOOTER ---------------- */
+        footer {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            margin-top: 40px;
+            padding-top: 30px;
+        }
+
+        .foot {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding-bottom: 20px;
+        }
+
+        .foot p {
+            margin: 0;
+            color: #555;
+        }
+
+        .ic {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding-bottom: 20px;
+        }
+
+        .ic a {
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+        }
+
+        .ic a:hover {
+            color: rgb(232, 186, 146);
+        }
+
+        footer hr {
+            margin: 0;
+            border: 0;
+            border-top: 1px solid #ccc;
+        }
+
+        footer .copyright {
+            text-align: center;
+            font-family: Garamond, serif;
+            padding: 15px;
+            margin: 0;
+            color: #555;
+        }
+
+        /* ---------------- RESPONSIVE DESIGN ---------------- */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .feature-row {
+                flex-direction: column;
+            }
+
+            .feature-row.reverse {
+                flex-direction: column-reverse;
+            }
+
+            .feature-img {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION & SEARCH ================= -->
+    <header>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="shop.html">SHOP</a></li>
+                <li><a href="cart.html">CART</a></li>
+                <li><a href="checkout.html">CHECKOUT</a></li>
+                <li><a href="login.html">LOGIN / REGISTER</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+            <div class="search-box">
+                <input type="text" placeholder="Search jewelry...">
+                <button type="button"><i class="fa fa-search"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= ABOUT CONTENT ================= -->
+    <main class="about-wrapper">
+
+        <!-- HEADER BLOCK -->
+        <div class="about-card">
+            <img src="about pic.png" alt="Jewel Store Logo" class="logo">
+            <h1>Crafting Timeless Elegance</h1>
+            <h4>For over a decade, Jewel Store has been dedicated to handcrafting fine jewelry that celebrates life's special moments. Every gemstone, setting, and polish reflects our commitment to exceptional artistry and sustainable luxury.</h4>
+        </div>
+
+        <!-- FEATURE BLOCK 1 -->
+        <div class="feature-row">
+            <div class="feature-text">
+                <h2>Ready to Create New Worlds</h2>
+                <p>Our artisans blend traditional goldsmithing techniques with modern architectural aesthetics. From brilliant diamond cuts to sterling silver pendants, we transform raw precious metals into heirloom art pieces.</p>
+            </div>
+            <div class="feature-img">
+                <img src="about pic1.jpeg" alt="Jewelry Crafting Process">
+            </div>
+        </div>
+
+        <!-- FEATURE BLOCK 2 -->
+        <div class="feature-row reverse">
+            <div class="feature-img">
+                <img src="about pic2.jpeg" alt="Innovative Jewelry Designs">
+            </div>
+            <div class="feature-text">
+                <h2>New Design, Innovative Ways</h2>
+                <p>Innovation sits at the core of our brand. We continuously refine our design catalog to introduce contemporary rings and pendants tailored for modern sophistication and versatile daily wear.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="foot">
+            <p>FAQ</p>
+            <p>Virtual Shopping</p>
+            <p>Create Jewellery</p>
+            <p>Rings</p>
+            <p>Stores</p>
+        </div>
+        <div class="ic">
+            <a href="#" class="fa fa-facebook"></a>
+            <a href="#" class="fa fa-instagram"></a>
+            <a href="#" class="fa fa-twitter"></a>
+        </div>
+        <hr>
+        <p class="copyright">&copy; 2026 Jewel Store. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
